@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سنوية مسرى</title>
-<meta name="description" content="يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة · ١٦.١٢.٢٠٢٦">
+<meta name="description" content="يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة وتجربة المنتجات الشتوية · ١٦.١٢.٢٠٢٦ · ٤ مساءً">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:url" content="https://seetagency.site/masra/">
 <meta property="og:title" content="سنوية مسرى">
-<meta property="og:description" content="يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة · ١٦.١٢.٢٠٢٦">
-<meta property="og:image" content="https://seetagency.site/masra/og.jpg">
+<meta property="og:description" content="يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة وتجربة المنتجات الشتوية · ١٦.١٢.٢٠٢٦ · ٤ مساءً">
+<meta property="og:image" content="https://seetagency.site/masra/og.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer}
 #stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(60% 50% at 50% 42%,#3a4430 0%,var(--g) 60%,var(--g2) 100%);display:grid;place-items:center}
 #stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--g));pointer-events:none}
 .scene{perspective:1400px;width:min(92vw,640px);position:relative;z-index:1}
-.ticket{position:relative;aspect-ratio:1400/494;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.9,.3,1);cursor:pointer;border:0;padding:0;background:none;width:100%;display:block}
+.ticket{position:relative;aspect-ratio:1400/495;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.9,.3,1);cursor:pointer;border:0;padding:0;background:none;width:100%;display:block}
 .ticket.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
 .face img{width:100%;height:100%;display:block}
@@ -49,7 +49,6 @@ button{font:inherit;cursor:pointer}
 .cr{right:0;background-position:30% center;transform-origin:right;box-shadow:inset 40px 0 60px rgba(0,0,0,.35)}
 .open .cl{transform:translateX(-88%) scaleX(.55);filter:brightness(.8)}
 .open .cr{transform:translateX(88%) scaleX(.55);filter:brightness(.8)}
-.valance{position:absolute;top:0;left:0;right:0;height:clamp(70px,12%,130px);z-index:6;background:url(valance.jpg) center 30%/cover;border-bottom:1px solid rgba(0,0,0,.4);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .enter{position:absolute;z-index:7;inset:0;display:grid;place-items:center;transition:opacity .6s}
 .open .enter{opacity:0;pointer-events:none}
 .enter{cursor:pointer}
@@ -61,7 +60,6 @@ button{font:inherit;cursor:pointer}
 .open .down{opacity:1}
 </style>
 <section id="stage">
-  <div class="valance" aria-hidden="true"></div>
   <div class="curtain cl" aria-hidden="true"></div>
   <div class="curtain cr" aria-hidden="true"></div>
   <div class="enter">
@@ -74,7 +72,7 @@ button{font:inherit;cursor:pointer}
     <div class="bob">
       <button class="ticket" id="ticket" aria-label="اقلب التذكرة">
         <div class="face"><img src="front.png" alt="تذكرة سنوية مسرى، الوجه الأمامي"></div>
-        <div class="face back"><img src="back.png" alt="تذكرة سنوية مسرى، ظهر التذكرة مع التاريخ ١٦.١٢.٢٠٢٦"></div>
+        <div class="face back"><img src="back.png" alt="ظهر تذكرة سنوية مسرى: الدعوة، ١٦.١٢.٢٠٢٦، الساعة ٤ مساءً"></div>
       </button>
     </div>
     <p class="hint" id="hint">اضغط على التذكرة لقلبها</p>
@@ -131,7 +129,7 @@ button{font:inherit;cursor:pointer}
     <div class="station" id="station">
       <div class="lampP"></div>
       <div class="plat"></div>
-      <div class="sign"><div class="board"><small>محطة الانطلاق</small><b>مسرى</b><span>الرحلة ٠٠٣ · <bdi dir="ltr">١٦.١٢.٢٠٢٦</bdi></span></div><div class="posts"><i></i><i></i></div></div>
+      <div class="sign"><div class="board"><small>محطة الانطلاق</small><b>مسرى</b><span>الرحلة ٠٠٣ · <bdi dir="ltr">١٦.١٢.٢٠٢٦</bdi> · ٤ مساءً</span></div><div class="posts"><i></i><i></i></div></div>
     </div>
     <div class="L poles"></div>
     <div class="shade" id="shade"></div>
@@ -139,7 +137,7 @@ button{font:inherit;cursor:pointer}
     <div class="lines" id="lines">
       <p class="h">ثلاث سنين والود يسري</p>
       <p>في سنويتنا الثالثة، ما يحلى المسير إلا فيكم</p>
-      <p>يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة</p>
+      <p>يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة وتجربة المنتجات الشتوية</p>
     </div>
     <div class="cab" id="cab" role="img" aria-label="رسمة رجل يشرب القهوة في عربة قطار">
       <img class="fg" src="win_fg.png" alt="">
@@ -170,7 +168,7 @@ button{font:inherit;cursor:pointer}
     <div><b id="mi">–</b><small>دقيقة</small></div>
     <div><b id="se">–</b><small>ثانية</small></div>
   </div>
-  <p class="when rv" id="when">حتى موعد الانطلاق<strong dir="ltr">١٦.١٢.٢٠٢٦</strong></p>
+  <p class="when rv" id="when">حتى موعد الانطلاق<strong dir="ltr">١٦.١٢.٢٠٢٦</strong>الساعة ٤ مساءً</p>
 </section>
 
 
@@ -230,10 +228,10 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;prog();
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
-const target=new Date(2026,11,16,0,0,0).getTime();
+const target=new Date(2026,11,16,16,0,0).getTime();
 const ids=['d','h','mi','se'].map(i=>document.getElementById(i));
 function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));
- if(s===0){document.getElementById('clock').style.display='none';document.getElementById('when').innerHTML='اليوم موعد الانطلاق<strong dir="ltr">١٦.١٢.٢٠٢٦</strong>';return}
+ if(s===0){document.getElementById('clock').style.display='none';document.getElementById('when').innerHTML='انطلقت الرحلة<strong dir="ltr">١٦.١٢.٢٠٢٦</strong>الساعة ٤ مساءً';return}
  const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
  v.forEach((n,i)=>ids[i].textContent=ar(i?String(n).padStart(2,'0'):n));setTimeout(tick,1000)}
 tick();
