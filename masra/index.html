@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سنوية مسرى</title>
-<meta name="description" content="يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة وتجربة المنتجات الشتوية · الأربعاء ١٦.١٢.٢٠٢٦ · ٤ مساءً">
+<meta name="description" content="يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة وتجربة المنتجات الشتوية · الأربعاء 16.12.2026 · 4 مساءً">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:url" content="https://seetagency.site/masra/">
 <meta property="og:title" content="سنوية مسرى">
-<meta property="og:description" content="يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة وتجربة المنتجات الشتوية · الأربعاء ١٦.١٢.٢٠٢٦ · ٤ مساءً">
+<meta property="og:description" content="يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة وتجربة المنتجات الشتوية · الأربعاء 16.12.2026 · 4 مساءً">
 <meta property="og:image" content="https://seetagency.site/masra/og.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -72,7 +72,7 @@ button{font:inherit;cursor:pointer}
     <div class="bob">
       <button class="ticket" id="ticket" aria-label="اقلب التذكرة">
         <div class="face"><img src="front.png" alt="تذكرة سنوية مسرى، الوجه الأمامي"></div>
-        <div class="face back"><img src="back.png?v=3" alt="ظهر تذكرة سنوية مسرى: الدعوة، الأربعاء ١٦.١٢.٢٠٢٦، الساعة ٤ مساءً"></div>
+        <div class="face back"><img src="back.png?v=4" alt="ظهر تذكرة سنوية مسرى: الدعوة، الأربعاء 16.12.2026، الساعة 4 مساءً"></div>
       </button>
     </div>
     <p class="hint" id="hint">اضغط على التذكرة لقلبها</p>
@@ -130,7 +130,7 @@ button{font:inherit;cursor:pointer}
     <div class="station" id="station">
       <div class="lampP"></div>
       <div class="plat"></div>
-      <div class="sign"><div class="board"><small>محطة الانطلاق</small><b>مسرى</b><span>الأربعاء <bdi dir="ltr">١٦.١٢.٢٠٢٦</bdi><br>الساعة ٤ مساءً<br>الرحلة ٠٠٣</span></div><div class="posts"><i></i><i></i></div></div>
+      <div class="sign"><div class="board"><small>محطة الانطلاق</small><b>مسرى</b><span>الأربعاء <bdi dir="ltr">16.12.2026</bdi><br>الساعة 4 مساءً<br>الرحلة 003</span></div><div class="posts"><i></i><i></i></div></div>
     </div>
     <div class="L poles"></div>
     <div class="shade" id="shade"></div>
@@ -169,7 +169,7 @@ button{font:inherit;cursor:pointer}
     <div><b id="mi">–</b><small>دقيقة</small></div>
     <div><b id="se">–</b><small>ثانية</small></div>
   </div>
-  <p class="when rv" id="when">حتى موعد الانطلاق<strong>الأربعاء <bdi dir="ltr">١٦.١٢.٢٠٢٦</bdi></strong>الساعة ٤ مساءً</p>
+  <p class="when rv" id="when">حتى موعد الانطلاق<strong>الأربعاء <bdi dir="ltr">16.12.2026</bdi></strong>الساعة 4 مساءً</p>
 </section>
 
 
@@ -187,7 +187,6 @@ footer p{color:var(--m);font-size:14px;margin:14px 0 0}
 <script>
 {
 const st=document.getElementById('stage'),t=document.getElementById('ticket');
-const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 document.getElementById('enter').addEventListener('click',()=>{st.classList.add('open');setTimeout(()=>t.focus({preventScroll:true}),2200)});
 t.addEventListener('click',()=>{t.classList.toggle('flip');document.getElementById('hint').textContent=t.classList.contains('flip')?'اضغط مرة ثانية للوجه الأمامي':'اضغط على التذكرة لقلبها'});
 const sc=document.querySelector('.scene');
@@ -232,9 +231,9 @@ requestAnimationFrame(frame);
 const target=new Date(2026,11,16,16,0,0).getTime();
 const ids=['d','h','mi','se'].map(i=>document.getElementById(i));
 function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));
- if(s===0){document.getElementById('clock').style.display='none';document.getElementById('when').innerHTML='انطلقت الرحلة<strong>الأربعاء <bdi dir="ltr">١٦.١٢.٢٠٢٦</bdi></strong>الساعة ٤ مساءً';return}
+ if(s===0){document.getElementById('clock').style.display='none';document.getElementById('when').innerHTML='انطلقت الرحلة<strong>الأربعاء <bdi dir="ltr">16.12.2026</bdi></strong>الساعة 4 مساءً';return}
  const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
- v.forEach((n,i)=>ids[i].textContent=ar(i?String(n).padStart(2,'0'):n));setTimeout(tick,1000)}
+ v.forEach((n,i)=>ids[i].textContent=i?String(n).padStart(2,'0'):n);setTimeout(tick,1000)}
 tick();
 }
 </script>
