@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سنوية مسرى · فرع الخبر</title>
+<meta name="description" content="يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة وتجربة المنتجات الشتوية · الأربعاء 16.12.2026 · 4 مساءً · فرع الخبر">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://seetagency.site/masra/khobar/">
+<meta property="og:title" content="سنوية مسرى · فرع الخبر">
+<meta property="og:description" content="يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة وتجربة المنتجات الشتوية · الأربعاء 16.12.2026 · 4 مساءً · فرع الخبر">
+<meta property="og:image" content="https://seetagency.site/masra/og.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g:#262C1E;--g2:#1b2016;--c:#F5D5A0;--p:#F5E2C8;--s:#BED3BB;--m:#a9a48c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--g);color:var(--p);font:700 17px/1.8 Cairo,system-ui,sans-serif;overflow-x:clip}
+h2{font:700 clamp(32px,7vw,48px)/1.2 "Aref Ruqaa",serif;margin:0 0 12px;color:var(--c)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--s);outline-offset:4px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(60% 50% at 50% 42%,#3a4430 0%,var(--g) 60%,var(--g2) 100%);display:grid;place-items:center}
+#stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--g));pointer-events:none}
+.scene{perspective:1400px;width:min(92vw,640px);position:relative;z-index:1}
+.ticket{position:relative;aspect-ratio:1400/495;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.9,.3,1);cursor:pointer;border:0;padding:0;background:none;width:100%;display:block}
+.ticket.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.face img{width:100%;height:100%;display:block}
+.back{transform:rotateY(180deg)}
+.bob{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1deg)}}
+.hint{text-align:center;margin-top:28px;color:var(--m);font-size:15px;opacity:0;transition:opacity .8s 1.6s}
+.open .hint{opacity:1}
+.curtain{position:absolute;top:0;bottom:0;width:51%;z-index:5;background:url(../velvet.jpg) center/cover;transition:transform 2.2s cubic-bezier(.7,0,.2,1),filter 2.2s}
+.cl{left:0;transform-origin:left;box-shadow:inset -40px 0 60px rgba(0,0,0,.35)}
+.cr{right:0;background-position:30% center;transform-origin:right;box-shadow:inset 40px 0 60px rgba(0,0,0,.35)}
+.open .cl{transform:translateX(-88%) scaleX(.55);filter:brightness(.8)}
+.open .cr{transform:translateX(88%) scaleX(.55);filter:brightness(.8)}
+.enter{position:absolute;z-index:7;inset:0;display:grid;place-items:center;transition:opacity .6s}
+.open .enter{opacity:0;pointer-events:none}
+.enter{cursor:pointer}
+.plaque{position:absolute;inset:0;border:0;background:none;padding:0;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--p)}
+.plaque img{width:min(64vw,280px);display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7)) drop-shadow(0 0 22px rgba(20,28,18,.65))}
+.plaque span{font-size:16px;font-weight:800;color:var(--p);text-shadow:0 1px 3px rgba(0,0,0,.8);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.down{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:2;color:var(--m);font-size:14px;text-decoration:none;opacity:0;transition:opacity 1s 2.4s}
+.open .down{opacity:1}
+</style>
+<section id="stage">
+  <div class="curtain cl" aria-hidden="true"></div>
+  <div class="curtain cr" aria-hidden="true"></div>
+  <div class="enter">
+    <button class="plaque" id="enter" aria-label="افتح الستارة">
+      <img src="../logo.png" alt="سنوية مسرى — ثلاث سنين والود يسري">
+      <span>اضغط لفتح الستارة</span>
+    </button>
+  </div>
+  <div class="scene">
+    <div class="bob">
+      <button class="ticket" id="ticket" aria-label="اقلب التذكرة">
+        <div class="face"><img src="../front.png" alt="تذكرة سنوية مسرى، الوجه الأمامي"></div>
+        <div class="face back"><img src="back.png?v=1" alt="ظهر تذكرة سنوية مسرى: الدعوة، الأربعاء 16.12.2026، الساعة 4 مساءً، فرع الخبر"></div>
+      </button>
+    </div>
+    <p class="hint" id="hint">اضغط على التذكرة لقلبها</p>
+  </div>
+  <a class="down" href="#journey">↓ تفاصيل الرحلة</a>
+</section>
+
+<style>
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
+.rv.in{opacity:1;transform:none}
+#journey{height:620vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#E0C090;direction:ltr}
+.stick>*{position:absolute}
+.sky{inset:0;background:var(--sky,#E0C090)}
+.stars{inset:0 0 50% 0;opacity:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#F5E2C8 99%,#0000),radial-gradient(1px 1px at 28% 12%,#F5E2C8 99%,#0000),radial-gradient(1.5px 1.5px at 44% 30%,#F5E2C8 99%,#0000),radial-gradient(1px 1px at 63% 9%,#F5E2C8 99%,#0000),radial-gradient(2px 2px at 78% 26%,#F5E2C8 99%,#0000),radial-gradient(1px 1px at 90% 14%,#F5E2C8 99%,#0000),radial-gradient(1px 1px at 6% 40%,#F5E2C8 99%,#0000),radial-gradient(1.5px 1.5px at 55% 42%,#F5E2C8 99%,#0000),radial-gradient(1px 1px at 35% 6%,#F5E2C8 99%,#0000);z-index:3}
+.sun{left:64%;width:clamp(50px,9vmin,110px);aspect-ratio:1;border-radius:50%;background:#EBD3A6;box-shadow:0 0 60px 26px rgba(235,211,166,.55);top:var(--sunY,18%)}
+.moon{left:22%;top:12%;width:clamp(30px,5vmin,60px);aspect-ratio:1;border-radius:50%;box-shadow:inset -9px 3px 0 0 #F5E2C8;opacity:0;z-index:3}
+.L{left:0;right:0;top:-6%;height:120%;background-repeat:repeat-x;background-size:auto 100%}
+.far{background-image:url(../l_far.png)}.mid{background-image:url(../l_mid.png)}.near{background-image:url(../l_near.png)}.poles{background-image:url(../l_poles.png);z-index:2}
+.shade{inset:0;background:#0d1410;opacity:0;z-index:2;pointer-events:none}
+.station{left:0;right:0;bottom:0;height:100%;z-index:4;transform:translateX(130vw);pointer-events:none}
+.plat{position:absolute;left:-12vw;right:-200vw;bottom:0;height:17%;background:#7d7864;border-top:6px solid #c9b98f;box-shadow:inset 0 10px 0 #6b6754}
+.sign{position:absolute;left:50%;bottom:17%;translate:-50% 0;display:grid;justify-items:center;direction:rtl}
+.board{background:var(--g);color:var(--p);border:3px solid #c9b98f;border-radius:10px;padding:14px 26px 12px;text-align:center;box-shadow:0 0 0 6px var(--g),0 12px 30px rgba(0,0,0,.4),0 0 70px rgba(245,213,160,var(--glow,0))}
+.board small{display:block;font-size:14px;color:var(--c)}
+.board b{display:block;font:700 clamp(40px,10vmin,72px)/1.15 "Aref Ruqaa",serif;color:var(--c)}
+.board span{font-size:15px}
+.posts{display:flex;gap:min(40vw,200px)}.posts i{width:8px;height:clamp(60px,14vh,120px);background:#2c3324}
+.lampP{position:absolute;bottom:17%;left:12%;width:6px;height:52%;background:#2c3324}
+.lampP::before{content:"";position:absolute;top:-6px;left:-14px;width:34px;height:12px;border-radius:12px 12px 2px 2px;background:#2c3324}
+.lampP::after{content:"";position:absolute;top:6px;left:-6px;width:18px;height:18px;border-radius:50%;background:#F5D5A0;box-shadow:0 0 50px 22px rgba(245,213,160,var(--glow,0));opacity:calc(.4 + var(--glow,0))}
+.cab{left:50%;top:50%;z-index:5;transform-origin:50% 45%;width:min(94vw,calc(72svh*1140/880));aspect-ratio:1140/880;translate:-50% -50%;box-shadow:0 0 0 220vmax var(--g)}
+.cab img,.cab svg{position:absolute}
+.cab .fg{inset:0;width:100%;height:100%}
+.hand{left:35.44%;top:53.86%;width:12.19%;transform-origin:75% 85%;animation:sip 9s ease-in-out infinite}
+@keyframes sip{0%,28%,62%,100%{transform:none}38%,52%{transform:translate(-9%,-10%) rotate(-14deg)}}
+.steam{left:36.5%;top:46%;width:5%;overflow:visible;animation:fade 9s ease-in-out infinite}
+.steam path{fill:none;stroke:#F5E2C8;stroke-width:2.5;stroke-linecap:round;opacity:0;animation:rise 3s ease-out infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes fade{30%,58%{opacity:0}0%,22%,68%,100%{opacity:1}}
+.cue{left:0;right:0;text-align:center;z-index:6;color:var(--p);direction:rtl;padding:0 20px}
+.cue.top{top:max(4svh,18px)}.cue.bot{bottom:max(3svh,16px);color:var(--m);font-size:15px}
+.cue.top h2{font-size:clamp(28px,6vw,44px);margin:0}
+.lines{left:0;right:0;top:15%;z-index:6;direction:rtl;text-align:center;padding:0 22px}
+.lines p{position:absolute;left:0;right:0;margin:0 auto;max-width:18em;padding:0 20px;font:900 clamp(26px,6.4vw,46px)/1.45 Cairo,sans-serif;color:var(--txt,#262C1E);text-shadow:0 0 18px var(--sky);opacity:0;transform:translateY(20px)}
+.lines p:last-child{color:#F5E2C8;text-shadow:0 1px 3px rgba(20,26,16,.75),0 0 22px rgba(20,26,16,.6)}
+.lines p.h{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:clamp(36px,9vw,64px)}
+</style>
+<section id="journey" aria-label="رحلة مسرى">
+  <div class="stick" id="stick">
+    <div class="sky"></div>
+    <div class="sun" id="sun"></div>
+    <div class="L far"></div><div class="L mid"></div><div class="L near"></div>
+    <div class="station" id="station">
+      <div class="lampP"></div>
+      <div class="plat"></div>
+      <div class="sign"><div class="board"><small>محطة الانطلاق</small><b>مسرى</b><span>فرع الخبر<br>الأربعاء <bdi dir="ltr">16.12.2026</bdi><br>الساعة 4 مساءً<br>الرحلة 003</span></div><div class="posts"><i></i><i></i></div></div>
+    </div>
+    <div class="L poles"></div>
+    <div class="shade" id="shade"></div>
+    <div class="stars" id="stars"></div><div class="moon" id="moon"></div>
+    <div class="lines" id="lines">
+      <p class="h">ثلاث سنين والود يسري</p>
+      <p>في سنويتنا الثالثة، ما يحلى المسير إلا فيكم</p>
+      <p>يسرّنا دعوتكم للاحتفال بسنوية مسرى الثالثة وتجربة المنتجات الشتوية</p>
+    </div>
+    <div class="cab" id="cab" role="img" aria-label="رسمة رجل يشرب القهوة في عربة قطار">
+      <img class="fg" src="../win_fg.png" alt="">
+      <svg class="steam" viewBox="0 0 40 50" aria-hidden="true"><path d="M12 48c-6-8 6-12 0-22s6-14 2-24"/><path d="M22 48c-6-8 6-12 0-22s6-14 2-24"/><path d="M32 48c-6-8 6-12 0-22s6-14 2-24"/></svg>
+      <img class="hand" src="../win_hand.png" alt="">
+    </div>
+    <div class="cue top" id="cueT"><h2>مقعدك جاهز</h2></div>
+    <div class="cue bot" id="cueB">مرّر للأسفل وانطلق معنا ↓</div>
+  </div>
+</section>
+
+<style>
+#count{padding-block:90px}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px;margin:0 auto}
+.clock div{background:var(--p);color:var(--g);border-radius:14px;padding:18px 6px 12px;text-align:center;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.clock div::before,.clock div::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--g);translate:0 -50%}
+.clock small{display:block;direction:rtl}
+.clock div::before{right:-7px}.clock div::after{left:-7px}
+.clock b{display:block;font:900 clamp(30px,8vw,48px)/1 Cairo,sans-serif;font-variant-numeric:tabular-nums}
+.clock small{font-size:14px;color:#5b5a45}
+.when{text-align:center;margin:26px 0 0;color:var(--m)}
+.when strong{display:block;font-size:clamp(30px,7vw,42px);color:var(--c);font-weight:900;line-height:1.4}
+</style>
+<section id="count" class="wrap">
+  <div class="clock rv" id="clock" dir="ltr" aria-live="polite">
+    <div><b id="d">–</b><small>يوم</small></div>
+    <div><b id="h">–</b><small>ساعة</small></div>
+    <div><b id="mi">–</b><small>دقيقة</small></div>
+    <div><b id="se">–</b><small>ثانية</small></div>
+  </div>
+  <p class="when rv" id="when">حتى موعد الانطلاق<strong>الأربعاء <bdi dir="ltr">16.12.2026</bdi></strong>الساعة 4 مساءً</p>
+  <p class="branch rv">فرع الخبر</p>
+  <a class="map rv" href="https://maps.app.goo.gl/zdkyJ6eHX4TBw8Pv7" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>موقع الحفل في Google Maps</a>
+</section>
+
+
+
+<style>
+.map{display:flex;align-items:center;gap:8px;width:fit-content;margin:30px auto 0;padding:14px 28px;border-radius:999px;background:var(--c);color:var(--g);font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.map:hover{background:var(--p)}
+.branch{text-align:center;color:var(--c);font-weight:800;margin:18px 0 0}
+footer{background:var(--g2);padding:60px 20px 50px;text-align:center}
+footer img{width:min(60vw,240px)}
+footer p{color:var(--m);font-size:14px;margin:14px 0 0}
+</style>
+<footer>
+  <img src="../logo.png" alt="سنوية مسرى">
+  <p>نشوفكم على متن الرحلة</p>
+</footer>
+
+<script>
+{
+const st=document.getElementById('stage'),t=document.getElementById('ticket');
+document.getElementById('enter').addEventListener('click',()=>{st.classList.add('open');setTimeout(()=>t.focus({preventScroll:true}),2200)});
+t.addEventListener('click',()=>{t.classList.toggle('flip');document.getElementById('hint').textContent=t.classList.contains('flip')?'اضغط مرة ثانية للوجه الأمامي':'اضغط على التذكرة لقلبها'});
+const sc=document.querySelector('.scene');
+st.addEventListener('pointermove',e=>{if(!st.classList.contains('open')||e.pointerType!=='mouse')return;const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sc.style.transform=`rotateX(${-y*8}deg) rotateY(${x*10}deg)`});
+st.addEventListener('pointerleave',()=>sc.style.transform='');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const stick=document.getElementById('stick'),J=document.getElementById('journey'),cab=document.getElementById('cab'),stn=document.getElementById('station');
+const layers=[['far',.06],['mid',.22],['near',.75],['poles',2.4]].map(([c,m])=>({el:stick.querySelector('.'+c),m}));
+const lines=[...document.querySelectorAll('#lines p')];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+const mix=(c1,c2,t)=>'#'+c1.map((v,i)=>Math.round(v+(c2[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const SKY=[[224,192,144],[221,160,112],[96,92,80],[24,32,28]];
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let off=0,last=performance.now(),p=0;
+function prog(){const r=J.getBoundingClientRect();p=cl(-r.top/(r.height-innerHeight))}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;prog();
+ const arrive=ss(.8,.97,p);
+ if(!red) off+=dt*240*(1-arrive)**1.5;
+ const H=stick.clientHeight*1.2,tw=1600/880*H;
+ layers.forEach(l=>l.el.style.backgroundPositionX=(-(off*l.m)%tw)+'px');
+ // camera: push through the window, then the cabin fades away
+ const z=ss(.02,.22,p);cab.style.transform=`scale(${1+1.6*z})`;cab.style.opacity=1-ss(.12,.24,p);
+ document.getElementById('cueT').style.opacity=document.getElementById('cueB').style.opacity=1-ss(0,.06,p);
+ // day to night
+ const d=p<.45?0:p<.6?(p-.45)/.15:p<.75?1+(p-.6)/.15:2+cl((p-.75)/.1);
+ const i=Math.min(2,Math.floor(d));stick.style.setProperty('--sky',mix(SKY[i],SKY[i+1],d-i));
+ const night=ss(.55,.85,p);
+ document.getElementById('shade').style.opacity=night*.62;
+ document.getElementById('stars').style.opacity=document.getElementById('moon').style.opacity=ss(.7,.88,p);
+ document.getElementById('sun').style.top=(18+ss(.3,.75,p)*40)+'%';
+ stick.style.setProperty('--txt',night>.5?'#F5E2C8':'#262C1E');stick.style.setProperty('--glow',night.toFixed(2));
+ // invitation lines, one at a time
+ [[.26,.42],[.42,.58],[.58,.76]].forEach(([a,b],k)=>{const t=Math.min(ss(a,a+.05,p),1-ss(b-.04,b,p));lines[k].style.opacity=t;lines[k].style.transform=`translateY(${(1-t)*20}px)`});
+ // the station rolls in and the train stops
+ layers[3].el.style.opacity=1-arrive;
+ stn.style.transform=`translateX(${(1-(1-(1-arrive)**3))*130}vw)`;
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+const target=new Date(2026,11,16,16,0,0).getTime();
+const ids=['d','h','mi','se'].map(i=>document.getElementById(i));
+function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));
+ if(s===0){document.getElementById('clock').style.display='none';document.getElementById('when').innerHTML='انطلقت الرحلة<strong>الأربعاء <bdi dir="ltr">16.12.2026</bdi></strong>الساعة 4 مساءً';return}
+ const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+ v.forEach((n,i)=>ids[i].textContent=i?String(n).padStart(2,'0'):n);setTimeout(tick,1000)}
+tick();
+}
+</script>
+</body>
+</html>
