@@ -46,449 +46,111 @@
 </script>
 <meta name="theme-color" content="#0d0907">
 <link rel="icon" href="assets/logo.png">
-<link rel="preload" href="assets/hero.mp4" as="video" type="video/mp4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=21">
 <script>
-  // choose language before paint: ?lang= → saved → Arabic
-  (function(){var q=new URLSearchParams(location.search).get('lang');var l=q||(function(){try{return localStorage.getItem('seet-lang')}catch(e){}})()||'ar';if(l!=='en')l='ar';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.documentElement.classList.add('is-loading')})();
+  // language before paint: ?lang= → saved → Arabic
+  (function(){var q=new URLSearchParams(location.search).get('lang');var l=q||(function(){try{return localStorage.getItem('seet-lang')}catch(e){}})()||'ar';if(l!=='en')l='ar';var d=document.documentElement;d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.classList.add('js')})();
 </script>
 </head>
 <body>
 
-<div class="grain" aria-hidden="true"></div>
-<div class="curtain" aria-hidden="true"></div>
-
-<!-- PRELOADER -->
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__panel loader__panel--t"></div>
-  <div class="loader__panel loader__panel--b"></div>
-  <div class="loader__inner">
-    <img class="loader__logo" src="assets/logo.png" alt="">
-    <div class="loader__bar"><span></span></div>
-  </div>
-  <div class="loader__word mono" data-i18n="loader.word"></div>
-  <div class="loader__count"><span id="loaderCount">0</span></div>
-</div>
-
-<!-- HEADER -->
 <header class="hd" id="hd">
-  <a href="#home" class="hd__brand"><img src="assets/logo.png" alt="SEET — صيت"><span class="mono">Said · Seen</span></a>
-  <nav class="hd__nav mono">
-    <a href="#about"><span data-i18n="nav.about"></span><span data-i18n="nav.about"></span></a>
-    <a href="#services"><span data-i18n="nav.services"></span><span data-i18n="nav.services"></span></a>
-    <a href="#growth"><span data-i18n="nav.growth"></span><span data-i18n="nav.growth"></span></a>
-    <a href="#clients"><span data-i18n="nav.clients"></span><span data-i18n="nav.clients"></span></a>
-    <a href="#contact"><span data-i18n="nav.contact"></span><span data-i18n="nav.contact"></span></a>
-  </nav>
-  <div class="hd__right">
-    <button class="lang-btn mono" id="langBtn"></button>
-    <a href="#brief" class="pill mono" data-magnetic><span class="dot"></span><span data-i18n="cta.talk"></span></a>
-    <button class="burger" id="burger" aria-label="Menu" data-magnetic><i></i></button>
+  <div class="wrap hd__in">
+    <a href="#home" class="hd__brand" aria-label="صيت — SEET"><span class="logo"></span></a>
+    <nav class="hd__nav">
+      <a href="#partners" data-i18n="nav.work">شركاؤنا</a>
+      <a href="#about" data-i18n="nav.about">عن صيت</a>
+      <a href="#services" data-i18n="nav.services">الخدمات</a>
+      <a href="#contact" data-i18n="nav.contact">تواصل</a>
+      <button class="lang" id="langBtn" type="button">English</button>
+    </nav>
   </div>
-  <div class="progress"><span id="progress"></span></div>
 </header>
 
-<!-- MENU -->
-<nav class="menu" id="menu">
-  <div class="menu__links">
-    <a class="menu__link display" href="#home"><span class="mono">01</span><span class="txt" data-i18n="menu.home"></span></a>
-    <a class="menu__link display" href="#about"><span class="mono">02</span><span class="txt" data-i18n="menu.about"></span></a>
-    <a class="menu__link display" href="#services"><span class="mono">03</span><span class="txt" data-i18n="menu.services"></span></a>
-    <a class="menu__link display" href="#growth"><span class="mono">04</span><span class="txt" data-i18n="menu.growth"></span></a>
-    <a class="menu__link display" href="#clients"><span class="mono">05</span><span class="txt" data-i18n="menu.clients"></span></a>
-    <a class="menu__link display" href="#contact"><span class="mono">06</span><span class="txt" data-i18n="menu.contact"></span></a>
-  </div>
-  <div class="menu__aside">
-    <div class="menu__reveal"><div class="mono" data-i18n="menu.visit"></div><p data-i18n="menu.addr"></p></div>
-    <div class="menu__reveal"><div class="mono" data-i18n="menu.call"></div><a href="tel:+966533347092" dir="ltr">+966 53 334 7092</a></div>
-    <div class="menu__reveal"><div class="mono" data-i18n="menu.follow"></div>
-      <div class="menu__soc"><a href="https://www.instagram.com/seetagency.sa" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@seetagency.sa" target="_blank" rel="noopener">TikTok</a></div>
-    </div>
-  </div>
-</nav>
-
-<main id="main">
+<main>
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero__media" id="heroMedia">
-    <video id="heroVideo" src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="auto"></video>
-    <canvas id="heroGL"></canvas>
-    <div class="hero__shade"></div>
-  </div>
-  <div class="hero__content">
-    <div class="hero__eyebrow mono"><i></i><span data-i18n="hero.eyebrow"></span></div>
-    <h1 class="hero__title display"><span class="t1" data-i18n="hero.t1"></span><span class="t2" data-i18n="hero.t2"></span></h1>
-    <div class="hero__row">
-      <p class="hero__lead" data-i18n="hero.lead"></p>
-      <div class="hero__meta mono"><span data-i18n="hero.meta1"></span><span data-i18n="hero.meta2"></span></div>
-      <div class="scroll-cue mono"><span class="scroll-cue__line"></span><span data-i18n="hero.scroll"></span></div>
-    </div>
+  <video class="hero__video" src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="wrap hero__in">
+    <h1 data-i18n="hero.title">نبني للعلامات حضورًا يُقال… ويُرى.</h1>
+    <p class="hero__sub" data-i18n="hero.sub">صيت — وكالة تسويق إبداعية من الخبر.</p>
   </div>
 </section>
-
-<!-- ABOUT / MANIFESTO -->
-<section class="sec manifesto" id="about">
-  <div class="manifesto__grid">
-    <div class="label mono" data-reveal><i>(01)</i><span data-i18n="about.label"></span></div>
-    <p class="manifesto__text display" id="manifesto" data-i18n="about.text"></p>
-  </div>
-  <div class="manifesto__foot">
-    <div class="seal" data-reveal>
-      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text><textPath href="#circ" id="sealText"></textPath></text></svg>
-            <img src="assets/logo.png" alt="">
-    </div>
-    <p data-reveal data-i18n="about.p1"></p>
-    <p data-reveal data-i18n="about.p2"></p>
-  </div>
-  <div class="stats">
-    <div class="stat" data-reveal><b data-i18n="stats.1n"></b><p data-i18n="stats.1"></p></div>
-    <div class="stat" data-reveal><b data-i18n="stats.2n"></b><p data-i18n="stats.2"></p></div>
-    <div class="stat" data-reveal><b data-i18n="stats.3n"></b><p data-i18n="stats.3"></p></div>
-  </div>
-</section>
-
 
 <!-- PARTNERS -->
-<section class="sec partners" id="partners">
-  <div class="sec__head">
-    <div>
-      <div class="label mono" data-reveal style="margin-bottom:30px"><i>✦</i><span data-i18n="partners.label"></span></div>
-      <h2 class="display" data-split data-i18n="partners.title"></h2>
-    </div>
-    <p class="partners__p" data-reveal data-i18n="partners.p"></p>
+<section class="sec wrap" id="partners">
+  <div class="row-head">
+    <h2 data-i18n="clients.label">شركاؤنا</h2>
   </div>
-  <div class="plogos" dir="ltr">
-    <div class="plogo" data-reveal><span class="pw pw--tiktok">TikTok</span><span class="mono">Marketing Partner</span></div>
-    <div class="plogo" data-reveal><span class="pw pw--meta"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M8 24c0-8 5-16 10-16 6 0 10 9 14 9s8-9 14-9c5 0 10 8 10 16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Meta</span><span class="mono">Business Partner</span></div>
-    <div class="plogo" data-reveal><span class="pw pw--snap">Snapchat</span><span class="mono">Ads Partner</span></div>
-    <div class="plogo" data-reveal><span class="pw pw--zid">zid</span><span class="mono">E-commerce Partner</span></div>
-    <div class="plogo" data-reveal><span class="pw pw--google"><b>G</b>oogle</span><span class="mono">Partners</span></div>
+  <div class="logos">
+    <span class="mk mk--wekad rv" role="img" aria-label="WEKAD"></span>
+    <span class="mk mk--ona rv" role="img" aria-label="ONA Roastery"></span>
+    <span class="mk mk--proud rv" role="img" aria-label="PROUD"></span>
   </div>
+  <ul class="names rv" dir="ltr"><li>TikTok</li><li>Meta</li><li>Snapchat</li><li>Zid</li><li>Google</li></ul>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__wrap"><div class="marquee__track" id="marquee">
-    <div class="marquee__item"><span class="ar">ما يُقال</span><span class="gem"></span><span class="en o">Said.</span><span class="gem"></span><span class="ar o">يُرى</span><span class="gem"></span><span class="en">Seen.</span><span class="gem"></span></div>
-    <div class="marquee__item"><span class="ar">ما يُقال</span><span class="gem"></span><span class="en o">Said.</span><span class="gem"></span><span class="ar o">يُرى</span><span class="gem"></span><span class="en">Seen.</span><span class="gem"></span></div>
-  </div></div>
-</div>
+<!-- ABOUT -->
+<section class="sec wrap split" id="about">
+  <h2 class="split__label" data-i18n="about.label">عن صيت</h2>
+  <div class="split__body">
+    <p class="lede rv" data-i18n="about.text">الصِّيت في لغتنا هو السُّمعة: تُبنى بهدوء، يتناقلها الناس، ثم يراها الجميع.</p>
+    <div class="cols">
+      <p class="rv" data-i18n="about.p1">صيت وكالة تسويق متكاملة من الخبر. نبدأ من جذور علامتك: اسمها، شكلها، صوتها، ونأخذها حتى آخر ورقة تُطبع وآخر إعلان يُعرض.</p>
+      <p class="rv" data-i18n="about.p2">لا نبيع منشورات ولا تصاميم منفصلة. نبني منظومة واحدة متصلة هدفها واحد: أن يرتفع اسمك، وترتفع معه مبيعاتك.</p>
+    </div>
+  </div>
+</section>
 
 <!-- SERVICES -->
-<section class="services" id="services">
-  <div class="services__pin" id="servicesPin">
-    <div class="services__head">
-      <div>
-        <div class="label mono" data-reveal style="margin-bottom:22px"><i>(02)</i><span data-i18n="svc.label"></span></div>
-        <h2 class="display" data-split data-i18n="svc.title"></h2>
-      </div>
-      <div class="services__count mono"><span id="svcNow">01</span> / 06</div>
-    </div>
-    <div class="services__track" id="servicesTrack">
-      <article class="scard">
-        <div class="scard__top"><span class="mono">01</span><span class="scard__icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8l4 4-4 4-4-4z"/></svg></span></div>
-        <div><h3 class="display" data-i18n="svc.1.t"></h3><p data-i18n="svc.1.p"></p><div class="tags mono" data-i18n="svc.1.tags"></div></div>
-      </article>
-      <article class="scard">
-        <div class="scard__top"><span class="mono">02</span><span class="scard__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span></div>
-        <div><h3 class="display" data-i18n="svc.2.t"></h3><p data-i18n="svc.2.p"></p><div class="tags mono" data-i18n="svc.2.tags"></div></div>
-      </article>
-      <article class="scard">
-        <div class="scard__top"><span class="mono">03</span><span class="scard__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span></div>
-        <div><h3 class="display" data-i18n="svc.3.t"></h3><p data-i18n="svc.3.p"></p><div class="tags mono" data-i18n="svc.3.tags"></div></div>
-      </article>
-      <article class="scard">
-        <div class="scard__top"><span class="mono">04</span><span class="scard__icon"><svg viewBox="0 0 24 24"><path d="M3 11v3l12 5V6L3 11z"/><path d="M15 9a4 4 0 010 6M7 15v4"/></svg></span></div>
-        <div><h3 class="display" data-i18n="svc.4.t"></h3><p data-i18n="svc.4.p"></p><div class="tags mono" data-i18n="svc.4.tags"></div></div>
-      </article>
-      <article class="scard">
-        <div class="scard__top"><span class="mono">05</span><span class="scard__icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span></div>
-        <div><h3 class="display" data-i18n="svc.5.t"></h3><p data-i18n="svc.5.p"></p><div class="tags mono" data-i18n="svc.5.tags"></div></div>
-      </article>
-      <article class="scard">
-        <div class="scard__top"><span class="mono">06</span><span class="scard__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 9l-2 2 2 2M16 9l2 2-2 2"/></svg></span></div>
-        <div><h3 class="display" data-i18n="svc.6.t"></h3><p data-i18n="svc.6.p"></p><div class="tags mono" data-i18n="svc.6.tags"></div></div>
-      </article>
-      <a href="#brief" class="scard scard--cta">
-        <h3 class="display" data-i18n="svc.cta.t"></h3>
-        <span class="arrow">→</span>
-      </a>
-    </div>
-    <div class="services__bar"><span id="svcBar"></span></div>
-  </div>
-</section>
-
-
-<!-- TECH / CASE -->
-<section class="sec tech" id="tech">
-  <div class="tech__grid">
-    <div class="tech__copy">
-      <div class="label mono" data-reveal style="margin-bottom:30px"><i>(03)</i><span data-i18n="tech.label"></span></div>
-      <h2 class="display" data-split data-i18n="tech.title"></h2>
-      <p class="tech__p" data-reveal data-i18n="tech.p"></p>
-    </div>
-    <div class="mock" id="mock">
-      <div class="mock__win">
-        <div class="mock__bar"><i></i><i></i><i></i><span class="mono" dir="ltr">wekad.sa</span></div>
-        <div class="mock__body">
-          <div class="mock__hero"><img src="assets/client-wekad.png" alt="WEKAD"><div class="mock__lines"><b></b><b></b><b></b></div></div>
-          <div class="mock__cards"><span></span><span></span><span></span></div>
-        </div>
-      </div>
-      <div class="mock__panel" id="mockPanel">
-        <div class="mono mock__pt">Catering · Orders</div>
-        <div class="mock__row"><i class="ok"></i><span></span><em class="mono">✓</em></div>
-        <div class="mock__row"><i class="go"></i><span></span><em class="mono">•••</em></div>
-        <div class="mock__row"><i class="go"></i><span></span><em class="mono">•••</em></div>
-        <div class="mock__row"><i></i><span></span><em class="mono">+</em></div>
-      </div>
-      <div class="mock__chip mono" id="mockChip"><span class="dot"></span>Live</div>
-    </div>
-  </div>
-  <div class="case">
-    <div class="case__head" data-reveal><span class="mono" style="color:var(--blue)" data-i18n="tech.case"></span><h3 class="display" data-i18n="tech.caseT"></h3><a class="mono ul" href="https://wekad.sa" target="_blank" rel="noopener" data-i18n="tech.visit"></a></div>
-    <div class="case__list">
-      <div class="case__item" data-reveal><span class="mono">01</span><h4 class="display" data-i18n="tech.1.t"></h4><p data-i18n="tech.1.p"></p></div>
-      <div class="case__item" data-reveal><span class="mono">02</span><h4 class="display" data-i18n="tech.2.t"></h4><p data-i18n="tech.2.p"></p></div>
-      <div class="case__item" data-reveal><span class="mono">03</span><h4 class="display" data-i18n="tech.3.t"></h4><p data-i18n="tech.3.p"></p></div>
-      <div class="case__item" data-reveal><span class="mono">04</span><h4 class="display" data-i18n="tech.4.t"></h4><p data-i18n="tech.4.p"></p></div>
-    </div>
-  </div>
-</section>
-
-<!-- IMPACT / TREES -->
-<section class="impact" id="impact">
-  <div class="impact__sticky">
-    <canvas id="forest" aria-hidden="true"></canvas>
-    <div class="impact__inner">
-      <div class="impact__a">
-        <div class="label mono"><i>(04)</i><span data-i18n="impact.label"></span><span class="impact__kicker" data-i18n="impact.kicker"></span></div>
-        <div class="impact__num display" dir="ltr"><span id="treeCount">0</span></div>
-        <div class="impact__unit display it" data-i18n="impact.unit"></div>
-      </div>
-      <div class="impact__b">
-        <h2 class="impact__title display" data-i18n="impact.title"></h2>
-        <p class="impact__p" data-i18n="impact.p"></p>
-        <div class="impact__tags mono"><span data-i18n="impact.a"></span><span data-i18n="impact.b"></span><span data-i18n="impact.c"></span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GROWTH -->
-<section class="sec growth" id="growth">
-  <div class="growth__grid">
-    <div>
-      <div class="label mono" data-reveal style="margin-bottom:30px"><i>(05)</i><span data-i18n="growth.label"></span></div>
-      <h2 class="growth__title display" data-split data-i18n="growth.title"></h2>
-      <p class="growth__p" data-reveal data-i18n="growth.p"></p>
-    </div>
-    <div class="chart" id="chart">
-      <svg viewBox="0 0 500 400" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="gStroke" x1="0" x2="1"><stop offset="0" stop-color="#d8c4a6"/><stop offset="1" stop-color="#a9c7e8"/></linearGradient>
-          <linearGradient id="gArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9c7e8" stop-opacity=".28"/><stop offset="1" stop-color="#a9c7e8" stop-opacity="0"/></linearGradient>
-        </defs>
-        <g class="gridl"><line x1="0" y1="80" x2="500" y2="80"/><line x1="0" y1="160" x2="500" y2="160"/><line x1="0" y1="240" x2="500" y2="240"/><line x1="0" y1="320" x2="500" y2="320"/><line x1="125" y1="0" x2="125" y2="400"/><line x1="250" y1="0" x2="250" y2="400"/><line x1="375" y1="0" x2="375" y2="400"/></g>
-        <path class="area" id="chartArea" d="M20,330 C80,325 110,300 160,290 S240,270 280,220 S360,150 400,120 S460,70 480,50 L480,400 L20,400 Z"/>
-        <path class="curve" id="chartCurve" d="M20,330 C80,325 110,300 160,290 S240,270 280,220 S360,150 400,120 S460,70 480,50"/>
-        <circle class="glow" id="chartGlow" cx="480" cy="50" r="14"/>
-        <circle class="pt" cx="160" cy="290" r="5"/><circle class="pt" cx="280" cy="220" r="5"/><circle class="pt" cx="400" cy="120" r="5"/><circle class="pt" cx="480" cy="50" r="6"/>
-      </svg>
-      <div class="chart__tag mono"><i></i><span data-i18n="nav.growth"></span></div>
-      <div class="chart__arrow" id="chartArrow">↗</div>
-      <div class="chart__axis mono" dir="ltr"><span data-i18n="growth.axisL"></span><span data-i18n="growth.axisR"></span></div>
-    </div>
-  </div>
-  <div class="gsteps">
-    <div class="gstep" data-reveal><span class="mono">01</span><h3 class="display" data-i18n="growth.c1"></h3><p data-i18n="growth.c1p"></p></div>
-    <div class="gstep" data-reveal><span class="mono">02</span><h3 class="display" data-i18n="growth.c2"></h3><p data-i18n="growth.c2p"></p></div>
-    <div class="gstep" data-reveal><span class="mono">03</span><h3 class="display" data-i18n="growth.c3"></h3><p data-i18n="growth.c3p"></p></div>
-  </div>
-</section>
-
-<!-- VALUES -->
-<section class="sec values" id="values">
-  <div class="label mono" data-reveal style="margin-bottom:50px"><i>(06)</i><span data-i18n="values.label"></span></div>
-  <div class="vcards">
-    <article class="vcard">
-      <div class="vcard__bgword">يقين</div>
-      <div class="vcard__l"><span class="vcard__num">01</span><div><h3 class="display" data-i18n="v.1.t"></h3><p data-i18n="v.1.p"></p></div></div>
-      <div class="vcard__r"><video src="assets/hero.mp4" poster="assets/poster.jpg" muted loop playsinline autoplay preload="metadata" style="object-position:30% 50%"></video><span class="vchip mono" data-i18n="v.1.chip"></span></div>
-    </article>
-    <article class="vcard">
-      <div class="vcard__bgword">الأثر</div>
-      <div class="vcard__l"><span class="vcard__num">02</span><div><h3 class="display" data-i18n="v.2.t"></h3><p data-i18n="v.2.p"></p></div></div>
-      <div class="vcard__r"><video src="assets/hero.mp4" poster="assets/poster.jpg" muted loop playsinline autoplay preload="metadata" style="object-position:60% 40%"></video><span class="vchip mono" data-i18n="v.2.chip"></span></div>
-    </article>
-    <article class="vcard">
-      <div class="vcard__bgword">توسّع</div>
-      <div class="vcard__l"><span class="vcard__num">03</span><div><h3 class="display" data-i18n="v.3.t"></h3><p data-i18n="v.3.p"></p></div></div>
-      <div class="vcard__r"><video src="assets/hero.mp4" poster="assets/poster.jpg" muted loop playsinline autoplay preload="metadata" style="object-position:80% 70%"></video><span class="vchip mono" data-i18n="v.3.chip"></span></div>
-    </article>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="sec process" id="process">
-  <div class="process__grid">
-    <div class="process__sticky">
-      <div class="label mono" data-reveal style="margin-bottom:30px"><i>(07)</i><span data-i18n="proc.label"></span></div>
-      <h2 class="display" data-split data-i18n="proc.title"></h2>
-      <p data-reveal data-i18n="proc.p"></p>
-    </div>
-    <div class="steps" id="steps">
-      <div class="steps__line"><span id="stepsLine"></span></div>
-      <div class="step"><span class="step__n mono">01</span><h3 class="display" data-i18n="p.1.t"></h3><p data-i18n="p.1.p"></p></div>
-      <div class="step"><span class="step__n mono">02</span><h3 class="display" data-i18n="p.2.t"></h3><p data-i18n="p.2.p"></p></div>
-      <div class="step"><span class="step__n mono">03</span><h3 class="display" data-i18n="p.3.t"></h3><p data-i18n="p.3.p"></p></div>
-      <div class="step"><span class="step__n mono">04</span><h3 class="display" data-i18n="p.4.t"></h3><p data-i18n="p.4.p"></p></div>
-    </div>
-  </div>
-</section>
-
-<!-- SHOWREEL -->
-<section class="reel" id="reel">
-  <div class="reel__sticky">
-    <div class="reel__frame" id="reelFrame">
-      <video id="reelVideo" src="assets/hero.mp4" muted loop playsinline autoplay preload="metadata"></video>
-    </div>
-    <div class="reel__words display"><span class="r1" data-i18n="reel.l"></span><span class="r2" data-i18n="reel.r"></span></div>
-    <div class="reel__cap mono" id="reelCap"><span data-i18n="reel.cap1"></span><span class="reel__sound"><span class="bars"><i></i><i></i><i></i><i></i></span><span data-i18n="reel.cap2"></span></span></div>
-  </div>
-</section>
-
-
-<!-- EAST -->
-<section class="sec east" id="east">
-  <div class="east__grid">
-    <div class="east__copy">
-      <div class="label mono" data-reveal style="margin-bottom:30px"><i>✦</i><span data-i18n="east.label"></span></div>
-      <h2 class="display" data-split data-i18n="east.title"></h2>
-      <p data-reveal data-i18n="east.p"></p>
-      <svg class="waves" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path id="wave1" d="M0 40 Q 75 10 150 40 T 300 40 T 450 40 T 600 40"/><path id="wave2" d="M0 55 Q 75 25 150 55 T 300 55 T 450 55 T 600 55"/></svg>
-    </div>
-    <ul class="cities">
-      <li class="city is-home" data-reveal><span class="mono">26.28°N</span><b class="display" data-i18n="east.c1"></b><em class="mono" data-i18n="east.home"></em></li>
-      <li class="city" data-reveal><span class="mono">26.43°N</span><b class="display" data-i18n="east.c2"></b><em class="mono">↗</em></li>
-      <li class="city" data-reveal><span class="mono">26.29°N</span><b class="display" data-i18n="east.c3"></b><em class="mono">↗</em></li>
-      <li class="city" data-reveal><span class="mono">25.38°N</span><b class="display" data-i18n="east.c4"></b><em class="mono">↗</em></li>
-      <li class="city" data-reveal><span class="mono">27.01°N</span><b class="display" data-i18n="east.c5"></b><em class="mono">↗</em></li>
-      <li class="city" data-reveal><span class="mono">26.56°N</span><b class="display" data-i18n="east.c6"></b><em class="mono">↗</em></li>
-    </ul>
-  </div>
-  <div class="tiers">
-    <div class="tiers__head"><div class="label mono" data-reveal style="margin-bottom:26px"><i>✦</i><span data-i18n="tier.label"></span></div><h2 class="display" data-split data-i18n="tier.title"></h2></div>
-    <div class="tiers__grid">
-      <div class="tier" data-reveal><span class="tier__bar" style="--h:30%"></span><span class="mono">I</span><h3 class="display" data-i18n="tier.1.t"></h3><p data-i18n="tier.1.p"></p></div>
-      <div class="tier" data-reveal><span class="tier__bar" style="--h:60%"></span><span class="mono">II</span><h3 class="display" data-i18n="tier.2.t"></h3><p data-i18n="tier.2.p"></p></div>
-      <div class="tier tier--top" data-reveal><span class="tier__bar" style="--h:100%"></span><span class="mono">III</span><h3 class="display" data-i18n="tier.3.t"></h3><p data-i18n="tier.3.p"></p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CLIENTS -->
-<section class="sec clients" id="clients">
-  <div class="sec__head clients__head">
-    <div>
-      <div class="label mono" data-reveal style="margin-bottom:30px"><i>(08)</i><span data-i18n="clients.label"></span></div>
-      <h2 class="display" data-split data-i18n="clients.title"></h2>
-    </div>
-  </div>
-  <div class="clients__grid">
-    <div class="ccard" data-tilt data-reveal>
-      <div class="ccard__logo"><img src="assets/client-wekad.png" alt="WEKAD"></div>
-      <div class="ccard__meta mono"><div><b>WEKAD</b><span data-i18n="clients.wekad"></span></div><span>01</span></div>
-    </div>
-    <div class="ccard" data-tilt data-reveal>
-      <div class="ccard__logo"><img src="assets/client-ona.png" alt="ONA Roastery"></div>
-      <div class="ccard__meta mono"><div><b>ONA Roastery</b><span data-i18n="clients.ona"></span></div><span>02</span></div>
-    </div>
-    <a href="#brief" class="ccard ccard--next" data-tilt data-reveal>
-      <span class="plus">+</span>
-      <h3 class="display" data-i18n="clients.next"></h3>
-      <span class="mono" style="color:var(--muted)" data-i18n="clients.nextp"></span>
-    </a>
-  </div>
-</section>
-
-<!-- BRIEF FORM -->
-<section class="sec brief" id="brief">
-  <div class="brief__box" data-reveal>
-    <div>
-      <div class="label mono" style="margin-bottom:30px"><i>(09)</i><span data-i18n="form.label"></span></div>
-      <h2 class="display" data-split data-i18n="form.title"></h2>
-      <p data-i18n="form.p"></p>
-    </div>
-    <form class="form" id="briefForm" novalidate>
-      <div class="field"><input id="fName" name="name" placeholder=" " required autocomplete="name"><label for="fName" data-i18n="form.name"></label><small class="field__err" data-i18n="form.err.name"></small></div>
-      <div class="field"><input id="fPhone" name="phone" type="tel" inputmode="tel" placeholder=" " dir="ltr" autocomplete="tel"><label for="fPhone" data-i18n="form.phone"></label><small class="field__err" data-i18n="form.err.phone"></small></div>
-      <div class="field field--full"><input id="fCo" name="company" placeholder=" " autocomplete="organization"><label for="fCo" data-i18n="form.company"></label></div>
-      <fieldset class="group field--full">
-        <legend class="group__title mono" data-i18n="form.service"></legend>
-        <div class="chips" id="chips">
-          <label class="chip"><input type="checkbox" value="svc.1.t"><span data-i18n="svc.1.t"></span></label>
-          <label class="chip"><input type="checkbox" value="svc.2.t"><span data-i18n="svc.2.t"></span></label>
-          <label class="chip"><input type="checkbox" value="svc.3.t"><span data-i18n="svc.3.t"></span></label>
-          <label class="chip"><input type="checkbox" value="svc.4.t"><span data-i18n="svc.4.t"></span></label>
-          <label class="chip"><input type="checkbox" value="svc.5.t"><span data-i18n="svc.5.t"></span></label>
-          <label class="chip"><input type="checkbox" value="svc.6.t"><span data-i18n="svc.6.t"></span></label>
-          <label class="chip"><input type="checkbox" value="form.opt.all"><span data-i18n="form.opt.all"></span></label>
-        </div>
-      </fieldset>
-      <div class="field field--full"><textarea id="fMsg" name="msg" placeholder=" " rows="4"></textarea><label for="fMsg" data-i18n="form.msg"></label></div>
-      <div class="form__foot">
-        <button type="submit" class="form__send"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-i18n="form.send"></span></button>
-        <p class="form__ok" id="formOk" role="status" aria-live="polite"></p>
-      </div>
-    </form>
-  </div>
+<section class="sec wrap split" id="services">
+  <h2 class="split__label" data-i18n="svc.label">الخدمات</h2>
+  <ul class="split__body svc">
+    <li class="rv"><h3 data-i18n="svc.1.t">الهوية والمطبوعات</h3><p data-i18n="svc.1.p">الشعار والدليل البصري، البطاقات، التغليف واللوحات — من الفكرة حتى آخر قطعة مطبوعة.</p></li>
+    <li class="rv"><h3 data-i18n="svc.2.t">التسويق بالمحتوى</h3><p data-i18n="svc.2.p">استراتيجية المحتوى، التصوير، وإدارة الحسابات بصوت علامتك.</p></li>
+    <li class="rv"><h3 data-i18n="svc.3.t">المؤثرون والبلوقرز</h3><p data-i18n="svc.3.p">مؤثرون وصنّاع محتوى ومستقلون نختارهم بعناية للجمهور الصحيح.</p></li>
+    <li class="rv"><h3 data-i18n="svc.4.t">تمويل الإعلانات</h3><p data-i18n="svc.4.p">حملات ممولة على سناب شات، تيك توك، إنستغرام وجوجل، تُدار وتُحسَّن يومًا بيوم.</p></li>
+    <li class="rv"><h3 data-i18n="svc.5.t">رفع المبيعات</h3><p data-i18n="svc.5.p">تحليل الأداء، العروض، والتحويل — الأثر في الأرقام لا في الإعجابات.</p></li>
+    <li class="rv"><h3 data-i18n="svc.6.t">الحلول التقنية</h3><p data-i18n="svc.6.p">مواقع مبيعات، متاجر، وأنظمة إدارة مبنية على مقاس عملك.</p></li>
+  </ul>
 </section>
 
 <!-- CONTACT -->
-<section class="sec contact" id="contact">
-  <div class="label mono" data-reveal style="margin-bottom:40px"><i>(10)</i><span data-i18n="contact.label"></span></div>
-  <h2 class="contact__big display" data-split data-i18n="contact.big"></h2>
-  <div class="contact__row">
-    <a class="magnet" href="#brief" data-magnetic="0.45"><span class="magnet__inner"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i18n="contact.btn"></span></span></a>
-    <div class="contact__lines">
-      <div data-reveal><div class="mono" data-i18n="contact.call"></div><a class="ul" href="tel:+966533347092" dir="ltr">+966 53 334 7092</a><br><a class="ul" href="https://wa.me/966533347092" target="_blank" rel="noopener">WhatsApp</a></div>
-      <div data-reveal><div class="mono" data-i18n="contact.visit"></div><p data-i18n="contact.addr"></p>
-        <a class="ul mono" style="font-size:12px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D9%85%D8%AE%D9%8A%D8%B2%D9%8A%D9%85%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%AA%D8%B1%D9%83%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A8%D8%B1" data-i18n="contact.dir"></a></div>
-      <div data-reveal><div class="mono" data-i18n="contact.follow"></div><a class="ul" href="https://www.instagram.com/seetagency.sa" target="_blank" rel="noopener">Instagram</a><br><a class="ul" href="https://www.tiktok.com/@seetagency.sa" target="_blank" rel="noopener">TikTok</a>
-        <div class="map"><iframe src="https://maps.google.com/maps?q=%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D9%85%D8%AE%D9%8A%D8%B2%D9%8A%D9%85%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%AA%D8%B1%D9%83%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A8%D8%B1&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="SEET location"></iframe></div>
+<section class="contact" id="contact">
+  <span id="brief"></span>
+  <div class="wrap">
+    <h2 class="contact__big" data-i18n="contact.big">عندك مشروع؟<br>خلّنا نتكلم.</h2>
+    <div class="contact__grid">
+      <div>
+        <h4 data-i18n="contact.new">مشروع جديد</h4>
+        <p><a class="u" href="https://wa.me/966533347092" target="_blank" rel="noopener" data-i18n="contact.wa">واتساب</a><br><a class="u" href="tel:+966533347092" dir="ltr">+966 53 334 7092</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="contact.visit">المكتب</h4>
+        <p data-i18n="contact.addr">برج المخيزيم، شارع تركي الأول<br>الدور الرابع، مكتب ١١ — الخبر</p>
+        <p><a class="u" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D9%85%D8%AE%D9%8A%D8%B2%D9%8A%D9%85%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%AA%D8%B1%D9%83%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A8%D8%B1" data-i18n="contact.dir">الخريطة</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="contact.follow">تابعنا</h4>
+        <p><a class="u" href="https://www.instagram.com/seetagency.sa" target="_blank" rel="noopener">Instagram</a><br><a class="u" href="https://www.tiktok.com/@seetagency.sa" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="contact.join">الوظائف</h4>
+        <p><a class="u" href="careers/" data-i18n="contact.joinl">انضم للفريق</a></p>
       </div>
     </div>
+    <footer class="ft">
+      <span class="logo"></span>
+      <span data-i18n="ft.rights">© ٢٠٢٦ صيت. جميع الحقوق محفوظة.</span>
+    </footer>
   </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-<footer class="ft" id="ft">
-  <div class="ft__inner" id="ftInner">
-    <div class="ft__top">
-      <p class="display" data-i18n="ft.p"></p>
-      <div class="ft__soc mono"><a href="https://www.instagram.com/seetagency.sa" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@seetagency.sa" target="_blank" rel="noopener">TikTok</a><a href="https://wa.me/966533347092" target="_blank" rel="noopener">WhatsApp</a></div>
-    </div>
-    <div class="ft__logo"><img src="assets/logo.png" alt="SEET — صيت" id="ftLogo"></div>
-    <div class="ft__bottom mono">
-      <span data-i18n="ft.rights"></span>
-      <span><span data-i18n="ft.time"></span> — <span id="clock" dir="ltr">--:--</span></span>
-      <button id="toTop" data-i18n="ft.top"></button>
-    </div>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script src="js/i18n.js?v=2"></script>
-<script type="module" src="js/main.js?v=2"></script>
+<script src="js/site.js?v=21"></script>
 </body>
 </html>
