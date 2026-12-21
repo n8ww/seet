@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2E3128">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Poiret+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Poiret+One&family=Bellefair&display=swap" rel="stylesheet">
 <script>
 /* ───────── بيانات الدعوة: عدّل هنا فقط ───────── */
 const INVITE={
@@ -36,6 +36,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 .lat{font-family:"Poiret One","IBM Plex Sans Arabic",sans-serif;letter-spacing:.04em}
 svg.art{display:block;fill:currentColor}
 .bk{fill:var(--paper,#FFEEDD)}
+svg.lg{display:inline-block;height:.69em;width:auto;aspect-ratio:45/13.2;fill:currentColor;vertical-align:baseline}
+.dl{display:inline-flex;align-items:center;gap:.34em;font-family:Bellefair,serif;font-weight:400;letter-spacing:.03em;font-size:1.22em;line-height:1.25}
+.dl i{width:1.5px;height:.62em;background:currentColor;opacity:.55}
+.num{font-family:Bellefair,serif;font-weight:400;letter-spacing:.03em;font-size:1.25em;line-height:1}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -212,7 +216,7 @@ svg.art{display:block;fill:currentColor}
 .end small{display:block;font-size:clamp(13px,3.2vw,16px);font-weight:300;letter-spacing:.02em}
 .end b{display:block;font:600 clamp(24px,6.4vw,44px)/1.35 "IBM Plex Sans Arabic",sans-serif}
 .end b s{font-weight:300;opacity:.65}
-.end span{font-size:clamp(15px,3.8vw,20px)}
+.end>span{font-size:clamp(15px,3.8vw,20px)}
 </style>
 <section id="journey" aria-label="المشوار إلى لندي">
   <div class="stick" id="stick">
@@ -326,12 +330,13 @@ let dateTxt='',timeTxt='',dayHtml='';
 if(when&&!isNaN(when)){
   const p2=n=>String(n).padStart(2,'0');
   const wd=new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{weekday:'long'}).format(when);
-  dayHtml=when.getDay()===1?`<s>${wd}</s> لندي`:wd;
+  const mon=when.getDay()===1,LG='<svg class="lg" viewBox="365.3 241.7 45 13.2" role="img" aria-label="LUNDI"><use href="#a-because"/></svg>';
+  dayHtml=mon?`<span class="num" dir="ltr">${LG}</span>`:wd;
   dateTxt=`${p2(when.getDate())}.${p2(when.getMonth()+1)}.${when.getFullYear()}`;
   const h=when.getHours(),m=when.getMinutes();
   timeTxt=`${h%12||12}${m?':'+p2(m):''} ${h<12?'صباحاً':'مساءً'}`;
-  set('day',dayHtml);set('date',dateTxt);set('time',timeTxt);
-  set('dayDate',`${dayHtml} <bdi dir="ltr">${dateTxt}</bdi>`);
+  set('day',dayHtml);set('date',`<span class="num">${dateTxt}</span>`);set('time',timeTxt);
+  set('dayDate',mon?`<span class="dl" dir="ltr">${LG}<i></i><span>${dateTxt}</span></span>`:`${wd} <bdi dir="ltr" class="num">${dateTxt}</bdi>`);
   set('timePlace',`الساعة ${timeTxt}${INVITE.place?' · '+esc(INVITE.place):''}`);
 }else{$('clock').hidden=true;$('cth').hidden=true}
 if(INVITE.place)set('place',esc(INVITE.place));else document.querySelector('[data-row="place"]').hidden=true;
